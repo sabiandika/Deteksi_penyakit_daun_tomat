@@ -1,0 +1,2 @@
+Architecture,Pretrained,Epochs,Best_Epoch,Val_Accuracy,Test_Accuracy,Test_Precision_macro,Test_Recall_macro,Test_F1_macro,Params_M,Inference_ms_per_image,Training_Time_sec
+ResNet-18 (From Scratch),False,100,84,0.915,0.93,0.9325,0.9309,0.9289,11.18,279.46,989.3

@@ -1,0 +1,5 @@
+{
+  "run_folder": "resnet18_from_scratch_cuda",
+  "checkpoint_file": "Best.pt",
+  "updated_at": "2026-12-12 12:39:18"
+}

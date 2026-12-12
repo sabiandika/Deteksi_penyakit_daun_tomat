@@ -1,0 +1,97 @@
+{
+  "source": "Roboflow (tomato-leaf-diseases-0n4pp/tomato-n9beu/v4)",
+  "annotation_format": "Pascal VOC XML",
+  "total_images": 1001,
+  "num_classes": 10,
+  "class_names": [
+    "bacterial_spot",
+    "early_blight",
+    "healthy",
+    "late_blight",
+    "leaf_mold",
+    "mosaic_virus",
+    "septoria_spot",
+    "spotted_spider_mites",
+    "target_spot",
+    "yellow_leaf_curl"
+  ],
+  "splits": {
+    "train": 701,
+    "valid": 200,
+    "test": 100,
+    "train_pct": 70.0,
+    "valid_pct": 20.0,
+    "test_pct": 10.0
+  },
+  "image_resolution": "640x640 RGB",
+  "single_object_pct": 100.0,
+  "bbox_area_ratio": {
+    "min": 0.1982,
+    "mean": 0.671,
+    "max": 1.0
+  },
+  "imbalance_ratio": 1.03,
+  "balance_status": "Sangat Seimbang",
+  "class_distribution": {
+    "bacterial_spot": {
+      "train": 71,
+      "valid": 19,
+      "test": 10,
+      "total": 100
+    },
+    "early_blight": {
+      "train": 66,
+      "valid": 20,
+      "test": 14,
+      "total": 100
+    },
+    "healthy": {
+      "train": 71,
+      "valid": 16,
+      "test": 13,
+      "total": 100
+    },
+    "late_blight": {
+      "train": 70,
+      "valid": 25,
+      "test": 4,
+      "total": 99
+    },
+    "leaf_mold": {
+      "train": 74,
+      "valid": 16,
+      "test": 12,
+      "total": 102
+    },
+    "mosaic_virus": {
+      "train": 70,
+      "valid": 21,
+      "test": 9,
+      "total": 100
+    },
+    "septoria_spot": {
+      "train": 73,
+      "valid": 19,
+      "test": 8,
+      "total": 100
+    },
+    "spotted_spider_mites": {
+      "train": 69,
+      "valid": 21,
+      "test": 10,
+      "total": 100
+    },
+    "target_spot": {
+      "train": 65,
+      "valid": 26,
+      "test": 9,
+      "total": 100
+    },
+    "yellow_leaf_curl": {
+      "train": 72,
+      "valid": 17,
+      "test": 11,
+      "total": 100
+    }
+  }
+}

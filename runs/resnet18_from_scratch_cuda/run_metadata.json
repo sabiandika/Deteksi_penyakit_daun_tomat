@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-12-12 12:39:18",
+  "run_folder": "resnet18_from_scratch_cuda",
+  "checkpoint_file": "Best.pt",
+  "model": {
+    "key": "resnet18",
+    "display_name": "ResNet-18 (From Scratch)",
+    "family": "Deep Residual CNN — 0% Pretrained (weights=None)",
+    "description": "ResNet-18 (He et al., 2016) dengan residual/skip connection. Bobot diinisialisasi acak dan dilatih murni dari dataset daun tomat tanpa transfer learning.",
+    "selection_reason": "Ukuran ~11.18 juta parameter cukup ringan untuk dilatih dari nol pada ~700 citra latih selama 100 epoch, bukan MobileNet, dengan generalisasi dan lokalisasi Grad-CAM yang tajam.",
+    "params_m": 11.18,
+    "model_size_mb": 42.65,
+    "input_size": 224,
+    "pretrained_weights": "None (0% Pretrained — inisialisasi acak)"
+  },
+  "training_config": {
+    "epochs": 100,
+    "best_epoch": 84,
+    "batch_size": 16,
+    "optimizer": "AdamW (weight_decay=0.01)",
+    "base_lr": 0.001,
+    "scheduler": "CosineAnnealingLR (eta_min=1e-5)",
+    "loss_function": "CrossEntropyLoss (label_smoothing=0.1)",
+    "augmentation": "ROI Crop bbox VOC (50%) + RandomResizedCrop + Flip H/V + Rotasi ±25° + ColorJitter",
+    "hardware": "CUDA — NVIDIA GeForce RTX 5060 Laptop GPU",
+    "training_time_sec": 989.3
+  },
+  "metrics": {
+    "val_accuracy": 0.915,
+    "val_f1_macro": 0.9198,
+    "test_accuracy": 0.93,
+    "test_precision_macro": 0.9325,
+    "test_recall_macro": 0.9309,
+    "test_f1_macro": 0.9289,
+    "inference_ms_per_image": 279.46
+  },
+  "insights": [
+    "Model **ResNet-18** dilatih **murni dari nol** (`weights=None`, Non-MobileNet) dengan 11.18 juta parameter.",
+    "Akurasi validasi naik dari **35.0%** (epoch 1) menjadi **91.5%** pada epoch terbaik ke-**84** dari 100.",
+    "Pada 100 citra test: **Accuracy 93.00%** dan **Macro F1 92.89%**.",
+    "Kelas terbaik **healthy** (F1 100.0%), kelas tersulit **bacterial_spot** (F1 77.8%).",
+    "Dataset seimbang (rasio 1.03×) dan tiap citra berisi 1 daun, sehingga cocok sebagai klasifikasi citra.",
+    "Augmentasi crop area daun (bbox VOC), flip, rotasi, dan color jitter membantu model fokus pada gejala daun."
+  ]
+}
