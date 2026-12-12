@@ -25,6 +25,7 @@ PROJECT_ROOT = STREAMLIT_DIR.parent
 RUNS_DIR = PROJECT_ROOT / "runs"
 
 _TEST_DIR_CANDIDATES = [
+    STREAMLIT_DIR / "sample_test_images",
     PROJECT_ROOT.parent / "tomato-4" / "test",
     PROJECT_ROOT.parent / "data" / "tomato-4" / "test",
     PROJECT_ROOT / "tomato-4" / "test",

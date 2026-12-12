@@ -119,8 +119,8 @@ model, ckpt, device, bundle = get_model_and_bundle()
 if bundle is None or model is None:
     st.warning(
         "Model hasil training belum ditemukan di folder `UAS_SABIANDIKA_PCD/runs/`. "
-        "Jalankan terlebih dahulu `python training/train_pipeline.py` (atau notebook `training/uas_training.ipynb`) "
-        "agar checkpoint model, metrik evaluasi, dan metadata tersimpan di `runs/`, lalu refresh halaman ini."
+        "Jalankan terlebih dahulu notebook `training/UAS_PCD_ResNet18_Lengkap.ipynb` "
+        "agar checkpoint `Best.pt`, metrik evaluasi, dan metadata tersimpan di `runs/`, lalu refresh halaman ini."
     )
     st.stop()
 

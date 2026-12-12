@@ -1,58 +1,76 @@
 # UAS Pengolahan Citra Digital — Klasifikasi Penyakit Daun Tomat
 
-Proyek ini melatih model klasifikasi 10 kelas penyakit daun tomat dari dataset **Roboflow Pascal VOC** (`tomato-leaf-diseases-0n4pp/tomato-n9beu/v4`):
-- **Algoritma:** `ResNet-18` (Non-MobileNet)
-- **Pelatihan:** 100 epoch penuh (seluruh epoch 1–100 tampil & tersimpan, lengkap dengan validasi & testing)
-- **Web App:** Dashboard interaktif **Streamlit** untuk uji foto (upload file, kamera browser / webcam lokal OpenCV, atau sampel test set) + Grad-CAM + sidebar karakteristik dataset & insight pelatihan
+**Nama:** Sabiandika  
+**Mata Kuliah:** Pengolahan Citra Digital (UAS)  
+**Dataset:** Roboflow Pascal VOC (`tomato-leaf-diseases-0n4pp/tomato-n9beu/v4`, 1.001 citra, 10 kelas)  
+**Model:** `ResNet-18` (Non-MobileNet, 100 Epoch) — Bobot Terbaik: `runs/resnet18_from_scratch_cuda/Best.pt`
+
+---
+
+## Ringkasan Hasil Model
+
+| Metrik | Nilai |
+|---|---|
+| Arsitektur | ResNet-18 (11.18M parameter, Non-MobileNet) |
+| Total Epoch / Epoch Terbaik | 100 Epoch / Best di Epoch ke-84 |
+| Validation Accuracy / Macro F1 | **91.50%** / **91.98%** |
+| **Test Accuracy** | **93.00%** |
+| **Test Macro F1** | **92.89%** |
+| File Bobot Model | `runs/resnet18_from_scratch_cuda/Best.pt` (~42.65 MB) |
+
+---
 
 ## Struktur Folder (`UAS_SABIANDIKA_PCD/`)
 
 ```text
 UAS_SABIANDIKA_PCD/
 ├── training/
-│   └── UAS_PCD_ResNet18_Lengkap.ipynb  # Notebook mandiri (EDA, PCD, Augmentasi, ResNet-18, Training 100 Epoch, Evaluasi, Grad-CAM, Uji Foto)
+│   ├── UAS_PCD_ResNet18_Lengkap.ipynb  # Notebook lengkap (EDA, PCD, Augmentasi, ResNet-18, Training 100 Epoch, Validasi & Testing, Grad-CAM)
+│   └── Test_External.jpg               # Contoh foto daun tomat di luar dataset untuk uji inferensi
 ├── streamlit_app/
-│   ├── app.py                          # Dashboard web Streamlit + kamera browser & fallback OpenCV
-│   ├── model_utils.py                  # Loader runs/ (.pt / .pth), inferensi (+TTA), Grad-CAM, webcam OpenCV, info 10 penyakit tomat
-│   └── .streamlit/config.toml          # Tema tampilan Streamlit
-├── runs/                               # Artefak hasil training (Best.pt, kurva, confusion matrix, CSV, JSON)
-├── jalankan_streamlit.bat              # Launcher 1-klik di Windows (otomatis mendeteksi .venv atau global)
-├── packages.txt                        # Dependensi sistem Linux untuk deploy Streamlit Cloud
-├── requirements.txt
+│   ├── app.py                          # Aplikasi web Streamlit (Prediksi, Grad-CAM, Kurva Training, Confusion Matrix, Info Dataset)
+│   ├── model_utils.py                  # Loader Best.pt, inferensi (+TTA), Grad-CAM, fallback webcam OpenCV, info 10 penyakit
+│   ├── sample_test_images/             # 22 sampel ringan Test Set (~1.4 MB) agar fitur "Coba Sampel Test Set" jalan di Cloud & lokal
+│   └── .streamlit/config.toml          # Konfigurasi tema Streamlit
+├── runs/
+│   ├── latest_run.json                 # Penunjuk otomatis ke folder model terbaru
+│   └── resnet18_from_scratch_cuda/     # Best.pt, grafik evaluasi (.png), laporan (.csv), dan metadata (.json)
+├── jalankan_streamlit.bat              # Launcher 1-klik untuk Windows
+├── packages.txt                        # Dependensi sistem Linux (untuk deploy Streamlit Cloud)
+├── requirements.txt                    # Daftar library Python
 └── README.md
 ```
 
-> **Catatan Dataset (Ringan untuk `.rar`/`.zip`):**  
-> Dataset Roboflow disimpan di **luar** `UAS_SABIANDIKA_PCD` (`../tomato-4`), sehingga saat folder `UAS_SABIANDIKA_PCD` dikompres menjadi `.zip`/`.rar`, ukurannya tetap ringan.
+> **Catatan Dataset:** Dataset Roboflow tidak disertakan di dalam folder arsip agar ukuran `.zip`/`.rar` tetap ringan. Notebook dapat mengunduh dataset secara otomatis saat dijalankan di Google Colab maupun lokal.
 
-## Cara Menjalankan
+---
 
-### 1. Training Notebook (`UAS_PCD_ResNet18_Lengkap.ipynb`)
-1. Buka `training/UAS_PCD_ResNet18_Lengkap.ipynb` (di Google Colab atau lokal dengan kernel **`Python 3 (.venv CUDA - UAS PCD)`**).
-2. Klik **Run All** dari bagian awal sampai akhir → lalu simpan (`Ctrl + S`). Seluruh artefak otomatis tersimpan di folder `runs/`.
+## Cara Menjalankan Aplikasi Web (Streamlit)
 
-### 2. Menjalankan Aplikasi Web Streamlit
-Buka terminal di dalam folder `UAS_SABIANDIKA_PCD/`, install dependensi (jika belum), lalu jalankan:
-```bash
-pip install -r requirements.txt
-streamlit run streamlit_app/app.py
-```
-Atau masuk ke folder `streamlit_app/`:
-```bash
-cd streamlit_app
-streamlit run app.py
-```
-Di Windows, bisa juga langsung klik dua kali **`jalankan_streamlit.bat`**, lalu buka **`http://localhost:8501`** di browser.
+1. Buka terminal di dalam folder `UAS_SABIANDIKA_PCD/`.
+2. Install dependensi Python (jika belum terpasang):
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Jalankan aplikasi Streamlit:
+   ```bash
+   streamlit run streamlit_app/app.py
+   ```
+   *(Di Windows, bisa juga langsung klik dua kali `jalankan_streamlit.bat`.)*
+4. Buka **`http://localhost:8501`** di browser (Chrome/Edge).
 
-### 3. Deploy ke Streamlit Community Cloud
-1. Push folder `UAS_SABIANDIKA_PCD/` ke repository GitHub (pastikan `runs/` berisi `Best.pt`, `requirements.txt`, dan `packages.txt` ikut ter-upload; **jangan** upload folder `.venv/` atau dataset `tomato-4/`).
-2. Buka [share.streamlit.io](https://share.streamlit.io) → pilih repository → atur **Main file path** menjadi `streamlit_app/app.py` → klik **Deploy**.
-   *(Pada URL `https://` hasil deploy, fitur kamera browser `st.camera_input` juga otomatis berjalan aman.)*
+> **Catatan Kamera:** Untuk menggunakan fitur **Ambil dari Kamera**, akses melalui `http://localhost:8501` (atau URL `https://` hasil deploy). Jika browser memblokir izin kamera di lokal, tersedia opsi fallback **Kamera Lokal (OpenCV)**.
 
-## Checklist Ketentuan UAS Dosen
-- [ ] Dataset dijalankan menggunakan **Google Colab**
-- [ ] Proses training **100 epoch** menggunakan **model pretrained** (selain MobileNet, misal `ResNet18_Weights.DEFAULT`)
-- [ ] Evaluasi lengkap sampai **validasi dan testing**
-- [ ] Bobot terbaik disimpan sebagai **`Best.pt`** dan dipakai di aplikasi Streamlit
-- [ ] Seluruh file dikumpulkan dalam 1 folder lalu dikompres **`.zip` / `.rar`**
-- [ ] Dilakukan **steganografi** ke file gambar masing-masing mahasiswa sebelum dikirim sesuai jadwal UAS
+---
+
+## Cara Menjalankan Notebook Training
+
+1. Buka `training/UAS_PCD_ResNet18_Lengkap.ipynb` di **Google Colab** (aktifkan GPU `T4`) atau Jupyter/VS Code lokal.
+2. Klik **Run All** — seluruh tahapan dari pengunduhan dataset, EDA, pelatihan 100 epoch, evaluasi validasi & testing, Grad-CAM, hingga penyimpanan `Best.pt` berjalan otomatis.
+
+---
+
+## Deploy ke Streamlit Community Cloud
+
+1. Push folder `UAS_SABIANDIKA_PCD/` ke repository GitHub (pastikan `runs/`, `Best.pt`, `requirements.txt`, dan `packages.txt` ikut ter-push; `.venv/` sudah diabaikan lewat `.gitignore`).
+2. Buka [share.streamlit.io](https://share.streamlit.io) → pilih repository → isi **Main file path** dengan `streamlit_app/app.py` → klik **Deploy**.
